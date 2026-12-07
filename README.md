@@ -106,24 +106,32 @@ ________________________________________________________________________________
 I designed audio and layered feedback so players can read what is happening and respond in time, and I evaluated it with playtesters.
 
 #### Technical Approach
-- **Redundant cues:** the hook prompt fires a flash, a UI punch and a sound together, so a player who misses one still gets the others, and the cue works with sound off. The hook window is 0.6 s scaled by the rod, so the cue has to be perceived quickly. [Justify the sound you chose: short, distinct, loud enough.]
-- **Layered outcome feedback:** a catch combines a sound, a particle burst, a shake and a UI punch, with a stronger shake than a failure (10 vs. 5), so the outcomes feel different. [Say why.]
-- **One sound per event:** hook, catch, fail, treasure, attack, hurt, victory and loss each sound different, so state can be read by ear. Repeated sounds vary in pitch so they do not feel mechanical.
-- **Music that supports the loop:** regular and boss fights use different tracks, the music fades before the result jingle so the jingle is audible, and it keeps playing during tutorial pauses (`process_mode = Always`).
-- **Alternatives considered:** [e.g. one shared sound for all outcomes, or music during the jingle, and why you rejected them.]
+- **Redundant cues:** the hook prompt fires a flash, a UI punch and a sound together, so a player who misses one still gets the others, and the cue works with sound off. The hook window is 0.6 s scaled by the rod, so the cue has to be perceived quickly, which justifies a quick, sharp sound for the player to react fast to. `const BASE_HOOK_WINDOW := 0.6`
+- **Layered outcome feedback:** a catch combines a sound, a particle burst, a shake and a UI punch, with a stronger shake than a failure (10 vs. 5), so the outcomes feel different. This enhances game feel/juice in that the game feels responsive and varies greatly between whether or not the player wins or loses, so wins feel all the more rewarding. [https://github.com/dogamujde/fishing-game/blob/bb67cc0fe242194458e57e08b33e6b5770fdb012/scripts/fishing_mini_game.gd#L298-L301](https://github.com/dogamujde/fishing-game/blob/bb67cc0fe242194458e57e08b33e6b5770fdb012/scripts/fishing_mini_game.gd#L161-L189)
+- https://github.com/dogamujde/fishing-game/blob/bb67cc0fe242194458e57e08b33e6b5770fdb012/scripts/fishing_mini_game.gd#L298-L315
+- **One sound per event:** hook, catch, fail, treasure, attack, hurt, victory and loss each sound different, so state can be read by ear. Repeated sounds such as attack vary in pitch so they do not feel mechanical. https://github.com/dogamujde/fishing-game/blob/bb67cc0fe242194458e57e08b33e6b5770fdb012/scenes/player.tscn#L56-L57
+- **Music that supports the loop:** regular and boss fights use different tracks, the music fades before the result jingle so the jingle is audible, and it keeps playing during tutorial pauses (`process_mode = Always`). https://github.com/dogamujde/fishing-game/blob/bb67cc0fe242194458e57e08b33e6b5770fdb012/scripts/fight_arena.gd#L327-L329
+- **Alternatives considered:** I considered creating an autoloader in order to keep audio tracks playing across scenes, however, I decided against it as the cost simply outweighed the need as most audio clips were only used within their specific scene.
 
 #### Development and Iteration
-[Your first version of the feedback and what changed because of testing. Link the commits. Include fixing the reduce-motion inconsistency if you did it.]
+First version of audio: https://github.com/dogamujde/fishing-game/commit/8f4555fed4da35602e6efb94aec90aa5d0e6c6b4
+As a result of feedback of needing more responsive audio, music: https://github.com/dogamujde/fishing-game/commit/c976af7240fa17e33a26fbc02ef02032c7845d98
 
 #### Testing and Evaluation
-I asked [N] playtesters [what]. [How many noticed the hook cue; how many "Too slow" failures happened; reactions to the sounds.] [One change you made because of this, with before and after: e.g. "Three of ten testers missed the first hook, so I [raised the volume / lengthened the window], and [result]."] [Limitations, such as small sample.]
+Dhruv commented that the hook sfx was too jarring and loud, so I adjusted the volume to be quieter as a result.
+A tester also suggested that the boss music was too loud, so I also adjusted its volume to be quieter as well (-5.0 dB)
+Needed to fix boss/fight music not playing anymore after merging: moved play logic from under _ready() which returned too early to after the boss cutscene ends.
+https://github.com/dogamujde/fishing-game/commit/fc966c9ebc0b0f654ddf5ade0c9b24c00dfe1f77
 
 ### Your Contribution
-I [chose and imported the sounds, placed the triggers, and designed the layered feedback]. I used Claude (an AI assistant) for [e.g. debugging import errors and structuring the music fade]. [What you decided and tested yourself.]
+I chose and imported the sounds, placed the triggers, and designed the layered feedback. I used Claude (an AI assistant) for helping to structure the music fade 
 
 #### Supporting Evidence
-- [Commit link]: [what it shows]
-- [Playtest observation form or summary]: [what it shows]
+- https://github.com/dogamujde/fishing-game/commit/fc966c9ebc0b0f654ddf5ade0c9b24c00dfe1f77 - fixed boss music not being able to play
+- https://github.com/dogamujde/fishing-game/commit/c976af7240fa17e33a26fbc02ef02032c7845d98 - Added bulk of audio effects and music, and their associated code as well.
+- From Response Form: Isais: "Enjoyed how responsive and fluid the game felt, loved the boss fight music, said it reminded him of Dragon Ball Z, quite loud though and suggested a sound setting." - shows that music audio needed to be adjusted according to tester, and it was
+- From Response Form: Brandon: "Enjoyed the feel of the reeling mechanic of the game and the sound effects of it as well"
+- https://github.com/dogamujde/fishing-game/blob/bb67cc0fe242194458e57e08b33e6b5770fdb012/scripts/fishing_mini_game.gd#L298-L315 - fishing minigame responsiveness functions to enhance gameplay/feel: shake, punch, flash
 
 ____________________________________________________________________________________________________________________________________________________________________________________________________________________
 
@@ -148,10 +156,10 @@ After each merge I opened the project in Godot to check the scene loaded, and co
 After the merge I found that new files from `main` (`BossIntro`, the boss tutorial images) were not recognised until Godot rescanned the project, and that my `play()` call for boss music was skipped. [Link the relevant commits.]
 
 #### Testing and Evaluation
-[How you checked the merged game: scenes load, music plays in regular and boss fights, dodge meter shows.]
+I checked the merged game in order to test functionality: whether or not scenes loaded, music played in regular and in boss fights, whether the dodge meter shows.
 
 ### Your Contribution
-[Your part in the process, and whether teammates reviewed it.]
+I resolved merge and code conflicts multiple times peacefully without overwriting anyone's work. Claude helped review fight_arena.gd for a merge conflict.
 
 #### Supporting Evidence
 - [Pull request link]: [what it shows]
