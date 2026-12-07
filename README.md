@@ -145,21 +145,24 @@ I resolved merge conflicts between my `minigame` branch and `main` without losin
 
 #### Technical Approach
 Both branches changed the same files, so I resolved each by deciding what to keep:
-- `player.gd`: kept my hurt sound alongside `main`'s grace timer and hitstop, with the sound before the hitstop.
-- `fight_arena.tscn`: kept my audio nodes and resources and `main`'s dodge meter and style boxes.
-- `title_screen.gd` and `title_screen.tscn`: kept my music and `main`'s button focus and new art, and dropped an unused font.
-- `fight_arena.gd`: combined my music code with `main`'s new boss intro.
+- `player.gd`: kept my hurt sound alongside `main`'s grace timer and hitstop, with the sound before the hitstop. https://github.com/dogamujde/fishing-game/commit/a4a0d03a1d207eb9d1fb07ba1d6f16cd11b3b34a
+- `fight_arena.tscn`: kept my audio nodes and resources and `main`'s dodge meter and style boxes. https://github.com/dogamujde/fishing-game/commit/a2820d79bc19d813f8412bc47e116786952aa22a
+- `title_screen.gd` and `title_screen.tscn`: kept my music and `main`'s button focus and new art, and dropped an unused font. https://github.com/dogamujde/fishing-game/commit/c976af7240fa17e33a26fbc02ef02032c7845d98
+- `fight_arena.gd`: combined my music code with `main`'s new boss intro. https://github.com/dogamujde/fishing-game/commit/a2820d79bc19d813f8412bc47e116786952aa22a
 
 After each merge I opened the project in Godot to check the scene loaded, and confirmed `git pull origin main` reported "Already up to date" before the pull request.
 
 #### Development and Iteration
-After the merge I found that new files from `main` (`BossIntro`, the boss tutorial images) were not recognised until Godot rescanned the project, and that my `play()` call for boss music was skipped. [Link the relevant commits.]
+After the merge I found that new files from `main` (`BossIntro`, the boss tutorial images) were not recognised until Godot rescanned the project, and that my `play()` call for boss music was skipped. https://github.com/dogamujde/fishing-game/commit/fc966c9ebc0b0f654ddf5ade0c9b24c00dfe1f77
+
 
 #### Testing and Evaluation
-I checked the merged game in order to test functionality: whether or not scenes loaded, music played in regular and in boss fights, whether the dodge meter shows.
+I checked the merged game in order to test functionality: whether or not scenes loaded, music played in regular and in boss fights, and whether or not Bryan's dodge meter shows.
 
 ### Your Contribution
 I resolved merge and code conflicts multiple times peacefully without overwriting anyone's work. Claude helped review fight_arena.gd for a merge conflict.
 
 #### Supporting Evidence
-- [Pull request link]: [what it shows]
+- https://github.com/dogamujde/fishing-game/commit/a4a0d03a1d207eb9d1fb07ba1d6f16cd11b3b34a - Fixed code conflict and kept Doga's hitstop and my hurt sfx
+- https://github.com/dogamujde/fishing-game/commit/a2820d79bc19d813f8412bc47e116786952aa22a - fixed merge conflict and kept Bryans's dodge meter with my audio nodes as well as combining my music code with Jason's new boss intro
+- https://github.com/dogamujde/fishing-game/commit/c976af7240fa17e33a26fbc02ef02032c7845d98 - Fixed merged conflict, deleting an outdated font, and keeping my code for the title screen music as well
